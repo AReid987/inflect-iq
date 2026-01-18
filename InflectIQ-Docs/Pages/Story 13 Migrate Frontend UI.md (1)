@@ -1,0 +1,54 @@
+---
+type: Page
+title: 'Story 1.3: Migrate Frontend UI'
+description: null
+icon: null
+createdAt: '2025-08-02T20:33:55.490Z'
+creationDate: 2025-08-02 15:33
+modificationDate: 2025-08-02 15:34
+tags: []
+coverImage: null
+---
+
+# Story 1.3: Migrate Frontend UI
+
+## Status: Draft
+
+## Story
+
+- As a developer, I want to migrate the existing frontend code into the Next.js web app package, so that the UI is part of the monorepo.
+
+## Acceptance Criteria (ACs)
+
+1. The `src/` directory from the original Next.js project is copied into the `apps/web/` package.
+
+2. All dependencies from the original `package.json` are merged into the `apps/web/package.json`.
+
+3. Any root-level configuration files (e.g., `tailwind.config.ts`, `postcss.config.mjs`) are moved into `apps/web/`.
+
+4. The frontend application starts successfully when running the `dev` script from the monorepo root.
+
+5. All existing UI components and pages render correctly (without data).
+
+## Tasks / Subtasks
+
+- [ ] Copy the `src`, `public`, and other relevant folders from the original frontend project to `apps/web`.
+
+- [ ] Carefully merge the `dependencies` and `devDependencies` from the old `package.json` into `apps/web/package.json`.
+
+- [ ] Move configuration files (`tailwind.config.ts`, etc.) into `apps/web`.
+
+- [ ] Run `npm install` from the root to ensure all dependencies are resolved.
+
+- [ ] Update the root `package.json` dev script to use Turborepo (e.g., `"dev": "turbo run dev"`).
+
+- [ ] Run the dev script and verify the application loads in the browser.
+
+## Dev Technical Guidance
+
+- **Reference:** The `project-structure-ui.md` file you provided shows the source structure of the frontend.
+
+- **Dependency Merging:** Be careful not to introduce conflicting versions. It's often best to copy the dependency versions exactly as they were.
+
+- **Prisma:** Your project uses Prisma. Ensure the `prisma` schema and client generation steps are correctly configured within the `apps/web` package.
+

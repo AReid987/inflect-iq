@@ -1,0 +1,54 @@
+---
+type: Page
+title: 'Story 1.2: Migrate Core Trading Logic'
+description: null
+icon: null
+createdAt: '2025-08-02T20:30:21.586Z'
+creationDate: 2025-08-02 15:30
+modificationDate: 2025-08-02 15:36
+tags: []
+coverImage: null
+---
+
+# Story 1.2: Migrate Core Trading Logic
+
+## Status: Draft
+
+## Story
+
+- As a developer, I want to migrate the existing CLI trading logic into the new backend service package, so that it can be run and managed within the new architecture.
+
+## Acceptance Criteria (ACs)
+
+1. The core Python source code from the `moneymagents` directory is successfully moved into the `apps/api` package.
+
+2. The logic is refactored out of any CLI-specific entry points (like `main.py` in the old `cli` folder) and is available as importable modules and functions.
+
+3. A new `main.py` is created in `apps/api` that initializes a boilerplate FastAPI application.
+
+4. All dependencies from the original `pyproject.toml` or `requirements.txt` are consolidated into `apps/api/requirements.txt`.
+
+5. The backend service can be started successfully from the root of the monorepo.
+
+## Tasks / Subtasks
+
+- [ ] Copy the `moneymagents` directory and its contents into `apps/api/`.
+
+- [ ] Identify the main entry point from the old CLI and refactor the core logic into callable service functions/classes.
+
+- [ ] Create a new `main.py` in `apps/api` and set up a basic FastAPI app with a health check endpoint (e.g., `/health`).
+
+- [ ] Consolidate all Python dependencies into `apps/api/requirements.txt`.
+
+- [ ] Update the root `package.json` to include a script to run the backend dev server (e.g., `"dev:api": "cd apps/api && uvicorn main:app --reload"`).
+
+- [ ] Verify the backend server starts correctly.
+
+## Dev Technical Guidance
+
+- **Reference:** The `project-structure-backend.md` file you provided shows the source structure of the `moneymagents` project. The goal is to make the powerful logic within `agents/`, `dataflows/`, and `graph/` usable by a web framework.
+
+- **Refactoring:** The key is to decouple the core logic from the command-line argument parsing. The functions that start the trading graph should be callable with parameters from within the FastAPI app.
+
+---
+

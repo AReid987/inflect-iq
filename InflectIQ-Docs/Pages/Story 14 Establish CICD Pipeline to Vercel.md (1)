@@ -1,0 +1,54 @@
+---
+type: Page
+title: 'Story 1.4: Establish CI/CD Pipeline to Vercel'
+description: null
+icon: null
+createdAt: '2025-08-02T20:34:45.341Z'
+creationDate: 2025-08-02 15:34
+modificationDate: 2025-08-02 15:35
+tags: []
+coverImage: null
+---
+
+# Story 1.4: Establish CI/CD Pipeline to Vercel
+
+## Status: Draft
+
+## Story
+
+- As a developer, I want to establish a basic CI/CD pipeline using GitHub Actions that automatically deploys the unified application to Vercel on a push to the main branch, so that we have an automated deployment process from day one.
+
+## Acceptance Criteria (ACs)
+
+1. A GitHub Actions workflow file is created at `.github/workflows/deploy.yml`.
+
+2. The workflow triggers automatically on every `push` to the `main` branch.
+
+3. The workflow successfully installs dependencies and builds the entire Turborepo project.
+
+4. The workflow uses the Vercel CLI or official Vercel Action to deploy the project.
+
+5. A successful push to `main` results in a new deployment on the Vercel dashboard.
+
+## Tasks / Subtasks
+
+- [ ] Create the `.github/workflows/` directory.
+
+- [ ] Create the `deploy.yml` file.
+
+- [ ] Define the workflow trigger (`on: push: branches: [main]`).
+
+- [ ] Add steps for checking out the code, setting up Node.js, and running `npm install`.
+
+- [ ] Add a step to run the Turborepo build command (`npm run build`).
+
+- [ ] Add the Vercel Deployment action step.
+
+- [ ] Configure the required `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, and `VERCEL_TOKEN` as secrets in the GitHub repository settings.
+
+## Dev Technical Guidance
+
+- **Reference:** Vercel's official documentation for deploying a Turborepo project provides excellent guidance and example workflow files.
+
+- **Secrets:** Do not hardcode any tokens or IDs in the workflow file. Use GitHub repository secrets for all sensitive information.
+
